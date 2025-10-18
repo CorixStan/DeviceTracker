@@ -1,0 +1,366 @@
+.home-page {
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Hero Section */
+.hero {
+  background: linear-gradient(135deg, var(--secondary-purple) 0%, var(--primary-purple) 100%);
+  color: var(--light-text-color);
+  padding: 100px 0;
+  display: flex;
+  align-items: center;
+  min-height: 90vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: rgba(255, 255, 255, 0.05);
+  transform: rotate(45deg);
+  animation: rotateGradient 20s linear infinite;
+}
+
+@keyframes rotateGradient {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.hero-content {
+  flex: 1;
+  padding: 0 40px;
+  z-index: 1;
+}
+
+.hero h1 {
+  font-size: 4.5rem;
+  font-weight: 800;
+  margin-bottom: 25px;
+  text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.4);
+}
+
+.hero-subtitle {
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+  opacity: 0.95;
+}
+
+.hero-description {
+  font-size: 1.2rem;
+  margin-bottom: 50px;
+  opacity: 0.85;
+  line-height: 1.7;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.btn-primary, .btn-secondary {
+  padding: 18px 35px;
+  border: none;
+  border-radius: 30px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.4s ease;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-primary {
+  background: var(--accent-color);
+  color: var(--light-text-color);
+  box-shadow: 0 6px 20px rgba(var(--accent-color-rgb), 0.4);
+}
+
+.btn-primary:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 10px 30px rgba(var(--accent-color-rgb), 0.6);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--light-text-color);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-5px) scale(1.02);
+}
+
+.hero-visual {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.device-showcase {
+  position: relative;
+  width: 500px;
+  height: 500px;
+}
+
+.device {
+  position: absolute;
+  font-size: 4rem;
+  animation: float 4s ease-in-out infinite, fadeIn 1s ease-out forwards;
+  opacity: 0;
+}
+
+.device.laptop {
+  top: 15%;
+  left: 15%;
+  animation-delay: 0.2s;
+}
+
+.device.phone {
+  top: 65%;
+  right: 15%;
+  animation-delay: 0.8s;
+}
+
+.device.console {
+  bottom: 15%;
+  left: 25%;
+  animation-delay: 1.4s;
+}
+
+.device.tablet {
+  top: 35%;
+  right: 35%;
+  animation-delay: 1s;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-25px); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Features Section */
+.features {
+  padding: 100px 0;
+  background: var(--background-light);
+}
+
+.features h2 {
+  text-align: center;
+  font-size: 3rem;
+  margin-bottom: 60px;
+  color: var(--primary-purple);
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 40px;
+}
+
+.feature-card {
+  background: var(--card-background);
+  padding: 45px 35px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 8px 25px var(--shadow-color);
+  transition: all 0.4s ease;
+  border: 1px solid rgba(var(--primary-purple-rgb), 0.1);
+}
+
+.feature-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+  border-color: var(--primary-purple);
+}
+
+.feature-icon {
+  font-size: 3.5rem;
+  margin-bottom: 25px;
+  color: var(--primary-purple);
+}
+
+.feature-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 18px;
+  color: var(--text-color);
+}
+
+.feature-card p {
+  color: #666;
+  line-height: 1.7;
+}
+
+/* Gaming Section - More relevant name: Advanced Features */
+.gaming-section {
+  padding: 100px 0;
+  background: linear-gradient(135deg, var(--primary-purple) 0%, var(--secondary-purple) 100%);
+  color: var(--light-text-color);
+}
+
+.gaming-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.gaming-text h2 {
+  font-size: 3rem;
+  margin-bottom: 25px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.gaming-text p {
+  font-size: 1.2rem;
+  margin-bottom: 35px;
+  line-height: 1.7;
+  opacity: 0.95;
+}
+
+.gaming-features {
+  list-style: none;
+  padding: 0;
+}
+
+.gaming-features li {
+  padding: 12px 0;
+  font-size: 1.2rem;
+  opacity: 0.95;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.gaming-features li::before {
+  content: '✅'; /* Modern checkmark icon */
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.stats-dashboard {
+  background: rgba(255, 255, 255, 0.15);
+  padding: 50px;
+  border-radius: 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 40px;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stat-value {
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--accent-color);
+}
+
+.stat-label {
+  font-size: 1rem;
+  opacity: 0.9;
+}
+
+/* CTA Section */
+.cta-section {
+  padding: 100px 0;
+  background: linear-gradient(135deg, var(--accent-color) 0%, #ee5a24 100%); /* Accent color gradient */
+  color: var(--light-text-color);
+  text-align: center;
+}
+
+.cta-content h2 {
+  font-size: 3rem;
+  margin-bottom: 25px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.cta-content p {
+  font-size: 1.3rem;
+  margin-bottom: 40px;
+  opacity: 0.95;
+}
+
+.btn-download {
+  background: var(--light-text-color);
+  color: var(--accent-color);
+  padding: 20px 45px;
+  border: none;
+  border-radius: 30px;
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.4s ease;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.btn-download:hover {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 80px 0;
+  }
+  
+  .hero h1 {
+    font-size: 3rem;
+  }
+  
+  .hero-buttons {
+    justify-content: center;
+  }
+  
+  .device-showcase {
+    width: 350px;
+    height: 350px;
+  }
+  
+  .gaming-content {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+  
+  .stats-dashboard {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+}

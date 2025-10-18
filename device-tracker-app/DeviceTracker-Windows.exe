@@ -1,0 +1,61 @@
+@echo off
+echo DeviceTracker Kurulum Başlatılıyor...
+echo.
+echo Bu dosya DeviceTracker uygulamasını bilgisayarınıza kuracaktır.
+echo.
+echo Kurulum için gerekli adımlar:
+echo 1. Node.js kurulumu (https://nodejs.org)
+echo 2. DeviceTracker kaynak kodlarının indirilmesi
+echo 3. Bağımlılıkların kurulması
+echo 4. Uygulamanın çalıştırılması
+echo.
+echo Devam etmek için herhangi bir tuşa basın...
+pause
+echo.
+echo Kurulum başlatılıyor...
+echo.
+echo Node.js kontrol ediliyor...
+node --version >nul 2>&1
+if %errorlevel% neq 0 (
+    echo HATA: Node.js bulunamadı!
+    echo Lütfen https://nodejs.org adresinden Node.js'i indirin ve kurun.
+    pause
+    exit /b 1
+)
+echo Node.js bulundu!
+echo.
+echo DeviceTracker kaynak kodları indiriliyor...
+git clone https://github.com/Maymu/DeviceTracker.git DeviceTracker 2>nul
+if %errorlevel% neq 0 (
+    echo Git bulunamadı, alternatif indirme yöntemi kullanılıyor...
+    echo Manuel indirme gerekli: https://github.com/Maymu/DeviceTracker
+    pause
+    exit /b 1
+)
+echo.
+echo Bağımlılıklar kuruluyor...
+cd DeviceTracker
+npm install
+if %errorlevel% neq 0 (
+    echo HATA: Bağımlılıklar kurulamadı!
+    pause
+    exit /b 1
+)
+echo.
+echo Kurulum tamamlandı!
+echo.
+echo DeviceTracker'ı başlatmak için:
+echo 1. npm start (Web versiyonu için)
+echo 2. npm run electron (Desktop versiyonu için)
+echo.
+echo Uygulamayı başlatmak istiyor musunuz? (E/H)
+set /p choice=
+if /i "%choice%"=="E" (
+    echo DeviceTracker başlatılıyor...
+    npm start
+) else (
+    echo Kurulum tamamlandı. DeviceTracker'ı manuel olarak başlatabilirsiniz.
+)
+echo.
+echo Teşekkürler! DeviceTracker'ı kullandığınız için.
+pause
